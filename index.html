@@ -1,0 +1,163 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heart Strings: Dating Simulator</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <div id="loading-screen">
+            <div class="loading-content">
+                <h1>Heart Strings</h1>
+                <p>Dating Simulator</p>
+                <div class="loading-spinner"></div>
+                <p id="loading-message">Loading your dating experience...</p>
+            </div>
+        </div>
+
+        <div id="main-menu" class="screen">
+            <div class="title-container">
+                <h1>Heart Strings</h1>
+                <p>Choose your dating adventure</p>
+            </div>
+            <div class="menu-buttons">
+                <button id="start-game">Start Dating</button>
+                <button id="settings-button">Settings</button>
+                <button id="reset-progress">Reset Progress</button>
+            </div>
+        </div>
+
+        <div id="character-select" class="screen">
+            <h1>Choose Your Date</h1>
+            <div id="character-list" class="grid-container"></div>
+            <button id="back-to-menu" class="back-button">Back to Menu</button>
+        </div>
+
+        <div id="location-select" class="screen">
+            <h1>Choose Your Location</h1>
+            <div id="location-list" class="grid-container"></div>
+            <div id="date-info">
+                <div id="selected-character-preview"></div>
+                <div id="relationship-info">
+                    <p id="relationship-status">Status: <span>Strangers</span></p>
+                    <div id="relationship-bar-container">
+                        <div id="relationship-bar"></div>
+                    </div>
+                </div>
+            </div>
+            <button id="back-to-characters" class="back-button">Back to Characters</button>
+        </div>
+
+        <div id="date-screen" class="screen">
+            <div id="date-header">
+                <div id="character-info">
+                    <h2 id="character-name"></h2>
+                    <p id="character-status">Status: <span>Strangers</span></p>
+                </div>
+                <div id="date-time">
+                    <span id="current-time">0:00</span>
+                    <span id="max-time">/ 10:00</span>
+                </div>
+            </div>
+            
+            <div id="location-display">
+                <div id="location-image-container"></div>
+            </div>
+            
+            <div id="character-display">
+                <div id="character-image-container"></div>
+            </div>
+            
+            <div id="dialogue-container">
+                <div id="dialogue-text"></div>
+                <div id="dialogue-options"></div>
+                <div id="custom-input-container" style="display: none;">
+                    <input type="text" id="custom-input" placeholder="Type your response...">
+                    <button id="send-custom-input">Send</button>
+                </div>
+            </div>
+            
+            <div id="date-controls">
+                <button id="change-location" class="control-button">Change Location</button>
+                <button id="end-date" class="control-button">End Date</button>
+            </div>
+        </div>
+
+        <div id="date-end-screen" class="screen">
+            <h1>Date Ended</h1>
+            <div id="date-summary"></div>
+            <div id="relationship-change"></div>
+            <div id="end-date-farewell">
+                <p>How would you like to say goodbye?</p>
+                <div id="farewell-options"></div>
+                <div id="custom-farewell-container">
+                    <input type="text" id="custom-farewell" placeholder="Type your farewell...">
+                    <button id="send-custom-farewell">Send</button>
+                </div>
+            </div>
+            <button id="return-to-character-select" class="control-button">Return to Characters</button>
+        </div>
+
+        <div id="settings-modal" class="modal">
+            <div class="modal-content">
+                <h2>Settings</h2>
+                <div class="setting-group">
+                    <h3>Text-to-Speech</h3>
+                    <label>
+                        <input type="checkbox" id="tts-enabled" checked> Enable Text-to-Speech
+                    </label>
+                    <div class="slider-container">
+                        <label for="tts-volume">Volume:</label>
+                        <input type="range" id="tts-volume" min="0" max="1" step="0.1" value="0.8">
+                        <span id="tts-volume-value">80%</span>
+                    </div>
+                    <div class="slider-container">
+                        <label for="tts-rate">Speed:</label>
+                        <input type="range" id="tts-rate" min="0.5" max="2" step="0.1" value="1">
+                        <span id="tts-rate-value">100%</span>
+                    </div>
+                </div>
+                <div class="setting-group">
+                    <h3>Text Display</h3>
+                    <div class="slider-container">
+                        <label for="text-speed">Text Speed:</label>
+                        <input type="range" id="text-speed" min="1" max="100" step="1" value="50">
+                        <span id="text-speed-value">50%</span>
+                    </div>
+                </div>
+                <div class="setting-actions">
+                    <button id="close-settings">Save Settings</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="confirm-modal" class="modal">
+            <div class="modal-content">
+                <h2 id="confirm-title">Confirm Action</h2>
+                <p id="confirm-message">Are you sure you want to do this?</p>
+                <div class="modal-actions">
+                    <button id="confirm-yes">Yes</button>
+                    <button id="confirm-no">No</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script type="importmap">
+    {
+      "imports": {
+        "marked": "https://cdn.jsdelivr.net/npm/marked/marked.min.js"
+      }
+    }
+    </script>
+    <script src="characters.js"></script>
+    <script src="locations.js"></script>
+    <script src="dialogue.js"></script>
+    <script src="imageGeneration.js"></script>
+    <script src="tts.js"></script>
+    <script src="saveData.js"></script>
+    <script src="app.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
